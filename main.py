@@ -555,7 +555,25 @@ def main() -> None:
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_links))
     extras.register(app)
     app.add_error_handler(on_error)
-    app.run_polling()
+
+    render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip()
+
+    if render_host:
+        webhook_path = os.getenv("WEBHOOK_PATH", "good-life-ai-webhook").strip("/")
+        webhook_secret = os.getenv("WEBHOOK_SECRET", "").strip()
+
+        if not webhook_secret:
+            raise SystemExit("WEBHOOK_SECRET environment variable set karein.")
+
+        app.run_webhook(
+            listen="0.0.0.0",
+            port=int(os.getenv("PORT", "10000")),
+            url_path=webhook_path,
+            webhook_url=f"https://{render_host}/{webhook_path}",
+            secret_token=webhook_secret,
+        )
+    else:
+        app.run_polling()
 
 
 if __name__ == "__main__":
