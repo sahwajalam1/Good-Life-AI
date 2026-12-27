@@ -1,5 +1,5 @@
 python-telegram-bot[rate-limiter,webhooks]>=21.6,<23.0
-yt-dlp[default]>=2025.1.0
+yt-dlp[default,curl-cffi]>=2025.1.0
 python-dotenv>=1.0.1
 nudenet
 Pillow
