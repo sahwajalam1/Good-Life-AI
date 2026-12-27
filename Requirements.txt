@@ -1,0 +1,13 @@
+# Telegram Short Video Downloader Bot Dependencies
+
+# Install with: pip install -r requirements.txt
+
+# System requirement: FFmpeg (for HD video/audio merging and MP3 conversion)
+
+
+
+python-telegram-bot>=21.6,<23.0
+
+yt-dlp>=2025.1.0
+
+python-dotenv>=1.0.1
